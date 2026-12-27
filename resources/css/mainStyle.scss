@@ -1,0 +1,531 @@
+/* Eigene SCSS-Dateien */
+@use './ucss/Nav.scss' as *;
+@use './ucss/footer.scss' as *;
+@use './ucss/profile-log.scss' as *;
+
+/* Für alle */
+@import "tailwindcss"; /* ersetzt @tailwind utilities */
+
+:root {
+    --color-1: #0000ff;
+    --color-2: #ffffff;
+    --color-3: #bfcfff;
+    --color-4: #809fff;
+    --color-6: #001d75;
+    --color-7: #000000;
+    --color-course: #ffffff;
+    --border: solid 0.1em black;
+    --radius: clamp(0.25rem, 0.5vw, 0.5rem);
+
+    /* Layout-Variablen (zentral steuerbar) */
+    --nav-h: 10vh;
+    --card-w: clamp(9rem, 15vw, 20rem);
+    --card-h: clamp(16rem, 50vh, 40rem);
+}
+
+body {
+    margin: 0;
+    background-size: cover;
+    background-image: url('/public/images/pic/PreIm.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: var(--selected-font);
+    font-optical-sizing: auto;
+    font-style: normal;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+body.dark-theme {
+    --color-2: #1a1a1a;
+    --color-7: #ffffff;
+    --color-3: #2d3748;
+    --color-8: #393939;
+    --color-course: #000000;
+    /* Hier alle Farben überschreiben, die im Darkmode anders sein sollen */
+
+    .content-div {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: var(--color-7);
+    }
+}
+
+/* Spezifisch */
+#div-sceneAnm{
+  padding-top: 10vh;
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-2);
+}
+
+#wrapper{
+  position: relative; /* WICHTIG */
+  height: 70vh;
+  width: clamp(12rem, 20%, 24rem);
+  cursor: pointer;
+  color: var(--color-7);
+}
+
+#scene-container{
+  width: 100%;
+  height: 100%;
+}
+
+#scene-container canvas{
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#hide-div{
+  position: absolute;
+  top: 25vh;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  background: linear-gradient(rgba(255, 255, 255, 0) 0%, var(--color-2) 100%);
+  opacity: 0; /* Start unsichtbar */
+  color: var(--color-7); /* FIX */
+  height: 30vh;
+}
+
+#hide-div-txt{
+  font-size: 1rem;
+  font-family: "Roboto Mono", monospace;
+  margin-top: 20vh;
+}
+
+#Con5{
+  width: 100%;
+  height: 100vh;
+  background-color: var(--color-2);
+}
+
+/* Discription: Map */
+#Con2{
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  background-color: var(--color-2);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  overflow: clip;      /* optionaler Hard-Lock gegen "rausmalen" (falls Probleme: hidden) */
+}
+
+#Scene{
+  position: sticky;
+  margin-top: 8vh;
+  margin-bottom: 10vh;
+  width: 50%;
+  height: 90vh; /* muss gesetzt sein */
+  top: 13vh;
+  left: 5vw;
+  z-index: 0;   /* FIX: Map liegt nicht über nachfolgenden Sektionen */
+}
+
+/* Con2 Text */
+#div-Txt{
+  position: relative; /* FIX: z-index greift */
+  z-index: 1;         /* Text über der Map */
+  width: 40%;
+  height: 405vh;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(50px);
+}
+
+/* Gemeinsame Eigenschaften aller Texte (vorher 7x dupliziert) */
+#c2t1, #c2t1-0, #c2t1-1, #c2t2, #c2t2-1, #c2t3, #c2t4{
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* Nur die Abstände unterscheiden sich */
+#c2t1{   margin-top: 35vh; margin-bottom: 50vh; }
+#c2t1-0{ margin-bottom: 54vh; }
+#c2t1-1{ margin-bottom: 40vh; }
+#c2t2{   margin-bottom: 54vh; }
+#c2t2-1{ margin-bottom: 40vh; }
+#c2t3{   margin-bottom: 40vh; }
+
+#Con{
+  width: 100%;
+  height: 100vh;
+  height: 100svh; /* Mobile: berücksichtigt die Browserleisten */
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* WText
+   Die Box skaliert über Container Query Units (cqw = 1% der Breite von #Con1).
+   Dadurch wachsen/schrumpfen Schrift UND Positionen immer im gleichen Verhältnis. */
+#Con1{
+  position: relative;
+  /* skaliert mit Breite UND Höhe des Bildschirms, nie größer als der Viewport */
+  width: clamp(18rem, min(55vw, 120vh), 110rem);
+  aspect-ratio: 33 / 18;
+  container-type: inline-size;
+  backdrop-filter: blur(7vh);
+  box-shadow: .8vh .8vh .8vh 0 rgb(0, 0, 0), 0 .6vh 2vh 0 rgba(0, 0, 0, 0.231);
+  border-radius: clamp(.5rem, 1vw, 1rem);
+}
+
+#Con1 p{
+  font-family: "Permanent Marker", cursive;
+  font-style: normal;
+}
+
+#t1{
+  font-size: 17cqw;
+  position: absolute;
+  left: 5cqw;
+}
+
+#t2{
+  font-size: 8.5cqw;
+  position: absolute;
+  top: 24cqw;
+  left: 33cqw;
+}
+
+#Con1-Txt{
+  position: absolute;
+  top: 36cqw;
+  left: 35cqw;
+  width: 60cqw;
+  height: 14cqw;
+  perspective: 800px;
+}
+
+#Con1-Txt p{
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: "Permanent Marker", cursive;
+  font-size: 13.5cqw;
+  opacity: 0;
+  transform: rotateX(90deg);
+  transform-origin: center;
+  display: none; /* alle erstmal aus */
+}
+
+#divider{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 10vh;
+  width: 100%;
+  background: linear-gradient(to top,var(--color-2) 50%, rgba(255, 255, 255, 0) 100%);
+}
+
+#Con3{
+    display: flex;
+    width: 100%;
+    min-height: 60vh;
+    align-items: center;
+    background-color: var(--color-2);
+    flex-direction: column;
+}
+
+#AnMe{
+    display:flex;
+    width: 60%;
+    min-height: 60vh;
+    background-color: #ff0000;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+#AnMe-Txt{
+    width: 80%;
+    background-color: aliceblue;
+}
+
+/* Karussell */
+#Con4{
+    position: relative;
+    width:100%;
+    height:auto;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-2);
+    padding-bottom: 4vh;
+}
+
+#carousel {
+    width: 90%;
+    display: flex;
+    overflow: hidden;
+    background-color: var(--color-2);
+}
+
+#carousel::-webkit-scrollbar{
+    display: none;
+}
+
+.group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding-right: 1em;
+    animation: spin 100s infinite linear;
+}
+
+.group a {
+    flex: 0 0 auto;
+    width: var(--card-w);
+}
+
+.card{
+    margin-top: 2vh;
+    margin-bottom: 1vh;
+    flex: 0 0 var(--card-w);
+    width: var(--card-w);
+    height: var(--card-h);
+    object-fit: cover; /* Bilder werden nicht verzerrt */
+    border-radius: clamp(1.5rem, 5vh, 3rem);
+}
+
+.card:hover{
+    transform: scale(1.05);
+    transition: transform .3s ease-in-out;
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    from {translate: 0;}
+    to {translate: -100%;}
+}
+
+#filter{
+    position: absolute;
+    top: 0;
+    height: calc(var(--card-h) + 3vh);
+    width: 90%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg,var(--color-2) 0%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, var(--color-2) 100%);
+}
+
+/* E-Mail-Banner */
+.verify-close{
+    z-index: 1000;
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.verify-close:hover{
+    opacity: 0.6;
+}
+
+.verify-banner{
+    z-index: 10;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    width: min(40rem, 92vw);
+    height: min(70vh, 38rem);
+    max-height: 80vh;
+    top: 20vh;
+    left: 0;
+    right: 0;
+    margin-inline: auto; /* zentriert ohne transform */
+    border-radius: clamp(1.5rem, 5vw, 3rem);
+    transition: opacity .3s ease;
+    -webkit-box-shadow: 11px 9px 13px 6px rgba(109,109,109,0.5);
+    box-shadow: 11px 9px 13px 6px rgba(109,109,109,0.5);
+}
+
+.verify-banner.hide{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.verify-banner-header{
+    display: flex;
+    flex: 0 0 auto;
+    height: clamp(4rem, 10vh, 6rem);
+    background-color: #ffffff;
+    border-top-left-radius: clamp(1.5rem, 5vw, 3rem);
+    border-top-right-radius: clamp(1.5rem, 5vw, 3rem);
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    justify-content: center;
+    align-items: center;
+    border: solid grey 0.25rem;
+    border-style: outset;
+    font-family: "Oxanium", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500; /* vorher "5rem" = ungültig */
+    font-style: normal;
+}
+
+.verify-banner-header img{
+    height: 2rem;
+    color: #2e3234;
+}
+
+.verify-banner-body{
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 1.5rem;
+    text-align: center;
+    border-bottom-left-radius: clamp(1.5rem, 5vw, 3rem);
+    border-bottom-right-radius: clamp(1.5rem, 5vw, 3rem);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.65);
+    border-top: none;
+}
+
+.verify-banner-body p {
+    margin-top: clamp(1.5rem, 6vh, 4rem);
+}
+
+.verify-banner-body button{
+    border: none;
+    background-color: black;
+    color: white;
+    height: 3.25rem;
+    width: min(20rem, 85%);
+    border-radius: 3rem;
+    cursor: pointer;
+}
+
+.verify-banner-body button:hover{
+    background-color: #2e3234;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablet & kleiner: Map oben (sticky), Text scrollt darunter durch */
+@media (max-width: 900px) {
+    body {
+        background-attachment: scroll; /* "fixed" ruckelt/zoomt auf Mobilgeräten */
+    }
+
+    #Con2 {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #Scene {
+        width: 92%;
+        height: 42vh;
+        height: 42svh;
+        margin: 0 auto;
+        top: var(--nav-h);
+        left: auto;
+        z-index: 2;                          /* Map liegt über dem durchscrollenden Text */
+        background-color: var(--color-2);
+    }
+
+    #div-Txt {
+        width: 90%;
+        height: auto;
+        overflow: visible;
+        z-index: 1;
+        padding-bottom: 20vh;
+    }
+
+    #Con1 {
+        width: min(92vw, 120vh);
+    }
+
+    #c2t1, #c2t1-0, #c2t1-1, #c2t2, #c2t2-1, #c2t3, #c2t4 {
+        font-size: 1.2rem;
+    }
+
+    #c2t1   { margin-top: 15vh; margin-bottom: 40vh; }
+    #c2t1-0 { margin-bottom: 40vh; }
+    #c2t1-1 { margin-bottom: 40vh; }
+    #c2t2   { margin-bottom: 40vh; }
+    #c2t2-1 { margin-bottom: 40vh; }
+    #c2t3   { margin-bottom: 40vh; }
+
+    #AnMe {
+        width: 90%;
+    }
+
+    #filter {
+        background: linear-gradient(90deg, var(--color-2) 0%, rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0) 88%, var(--color-2) 100%);
+    }
+}
+
+/* Smartphones */
+@media (max-width: 600px) {
+    :root {
+        --card-w: 62vw;
+        --card-h: 45vh;
+    }
+
+    #wrapper {
+        width: 60%;
+        height: 60vh;
+    }
+
+    #hide-div {
+        top: 20vh;
+    }
+
+    .verify-banner {
+        top: 15vh;
+        height: auto;
+        max-height: 75vh;
+    }
+
+    .verify-close {
+        right: 1rem;
+        top: 1rem;
+    }
+}
+
+/* Niedrige Bildschirme (z. B. Smartphone quer) */
+@media (max-height: 500px) and (orientation: landscape) {
+    #Con {
+        min-height: 100vh;
+        height: auto;
+        padding: 12vh 0;
+    }
+
+    .verify-banner {
+        top: 5vh;
+        max-height: 90vh;
+    }
+}
+
+/* Bewegung reduzieren, wenn vom System gewünscht */
+@media (prefers-reduced-motion: reduce) {
+    .group {
+        animation: none;
+    }
+}

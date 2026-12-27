@@ -1,0 +1,79 @@
+.profile-log {
+    height: 100%;
+    display: flex;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 3;
+    align-items: center;
+    margin-top: 2vw;
+}
+
+.profile {
+    border-right: 1.5vw solid #555;
+    border-bottom: 1.25vw solid transparent;
+    border-top: 1.25vw solid transparent;
+    height: 5vw;
+    width: 0;
+}
+
+.profile:hover {
+    border-right: 1.5vw solid black;
+    cursor: pointer;
+}
+
+.sideboard {
+    height: 80vh;
+    flex-direction: column;
+    z-index: 3;
+    background-color: #fff;
+    border: var(--border);
+    border-right: none;
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+    list-style-type: none;
+    justify-content: space-around;
+    padding: .4vw;
+}
+
+.sideboard img{
+    height: 7.5vh;
+    width: 7.5vh;
+}
+
+.sideboard {
+  display: none;
+  width: auto;
+}
+
+.profile-log.sideboard-open .sideboard {
+  display: flex;
+}
+
+.profile-conf img{
+    border-radius: 50%;
+    border: .1em black solid;
+    height: 5vh;
+    padding: 0;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    line-height: 0; /* verhindert zusätzlichen Platz unter dem Bild */
+}
+
+.sideboard form {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+#Logo-side{
+    height: 7.5vh;
+    width: 7.5vh;
+    border-radius: 50%;
+}

@@ -1,0 +1,11 @@
+{
+    "themes": [
+        {"id": "light", "name": "Heller Modus", "icon": "sun"},
+        {"id": "dark", "name": "Dunkler Modus", "icon": "moon"}
+    ],
+    "fonts": [
+        {"id": "inter", "name": "Inter (Standard)", "family": "'Inter', sans-serif"},
+        {"id": "roboto", "name": "Roboto", "family": "'Roboto', sans-serif"},
+        {"id": "merriweather", "name": "Merriweather (Serif)", "family": "Merriweather, serif"}
+    ]
+}

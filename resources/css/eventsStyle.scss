@@ -1,0 +1,686 @@
+@use './ucss/profile-log.scss' as *;
+@use './ucss/Nav.scss' as *;
+@use './ucss/footer.scss' as *;
+@use './ucss/map.scss' as *;
+@use './ucss/types.scss' as *;
+
+:root {
+    --color-1: #0000ff;
+    --color-2: #ffffff;
+    --color-3: #bfcfff;
+    --color-4: #809fff;
+    --color-6: #001d75;
+    --color-7: #000000;
+    --color-8: #eee;
+    --color-course: #ffffff;
+    --border: solid clamp(0.1em, 0.1em, 0.1em) black;
+    --radius: clamp(.5vw, .5vw, .5vw);
+    --dynamic-bg: none;
+}
+
+body {
+    margin: 0;
+    background-size: cover;
+    background-image: var(--dynamic-bg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: var(--color-2);
+    background-position: center;
+    font-family: var(--selected-font);
+    font-optical-sizing: auto;
+    font-style: normal;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme {
+    --color-2: #1a1a1a;
+    --color-7: #ffffff;
+    --color-3: #2d3748;
+    --color-8: #393939;
+    --color-course: #000000;
+    /* Hier alle Farben überschreiben, die im Darkmode anders sein sollen */
+
+    .content-div {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: var(--color-7);
+    }
+}
+
+main{
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: fit-content;
+    margin-top: 10vh;
+    justify-content: center;
+    background-color: var(--color-2);
+}
+
+/**Map**/
+#map-wraper{
+    background-color: var(--color-2);
+    height: 100vh;
+    width: 100vw;
+}
+
+.map-region {
+    fill: #e2e8f0; /* Ein helles Grau als Basis (z.B. Tailwind slate-200) */
+    stroke: #ffffff; /* Weiße Grenzen zwischen den Bundesländern */
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: fill 0.2s ease; /* Macht den Hover-Effekt geschmeidig */
+}
+
+/* HOVER-EFFEKT: Das passiert, wenn die Maus drüberfährt */
+.map-region:hover {
+    fill: #3b82f6; /* Ein schönes Blau beim Hovern (z.B. Tailwind blue-500) */
+}
+
+/* AKTIVER ZUSTAND: Wenn ein Bundesland angeklickt wurde */
+.map-region.is-active {
+    fill: #1d4ed8; /* Ein dunkleres Blau für das ausgewählte Land */
+}
+
+/**Inputs**/
+#input-fields{
+    display: flex;
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/**Position-Search**/
+#search-map{
+    display: flex;
+    position: absolute;
+    justify-self: center;
+    background-color: var(--color-6);
+    padding: 1rem;
+    align-items: center;
+    left: 50%;
+    right: 50%;
+    top: 2.5%;
+    border-radius: 2.5rem;
+}
+
+#search-map,
+#event-search,
+#calendar-div,
+.div-diver,
+.div-con,
+#other-div {
+    pointer-events: auto;
+}
+
+#search-map input{
+    font-size: 2rem;
+    width: 20vw;
+    border-top-left-radius: 2.5rem;
+    border-bottom-left-radius: 2.5rem;
+    height: 5vh;
+    padding-left: 2rem;
+}
+
+#search-map button{
+    border-top-right-radius: 2.5rem;
+    border-bottom-right-radius: 2.5rem;
+    height: 5.5vh;
+    width: 5.5vh;
+    cursor: pointer;
+}
+
+#search-map img{
+    height: 3.75vh;
+}
+
+/**Search-Field**/
+
+#event-search{
+    display: flex;
+    position: absolute;
+    top: 5vh;
+    font-size: 1.5rem;
+    width: fit-content;
+    height: 75vh;
+    z-index: 3;
+    color: black;
+}
+
+#search{
+    position: absolute;
+    border-left: 1.5vw solid #555;
+    border-bottom: 1.25vw solid transparent;
+    border-top: 1.25vw solid transparent;
+    height: 5vw;
+    width: 0;
+    top: 31.55vh;
+    left: 0;
+
+    &.is-open {
+        left: 100%;
+    }
+}
+
+#search:hover{
+    border-left: 1.5vw solid black;
+    cursor: pointer;
+}
+
+#search-field, #event-discription{
+    display: none;
+    padding: 2rem;
+    width: 32vw;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    background: linear-gradient(0deg, var(--color-6) 0%, var(--color-8) 100%);
+    border-top-right-radius: 2.5rem;
+    border-bottom-right-radius: 2.5rem;
+    color: black;
+}
+
+.div-diver{
+    display: flex;
+    height: 5vh;
+    width: 100%;
+    background-color: var(--color-4);
+    font-size: 2rem;
+    justify-content: center;
+    align-items: center;
+    border-top-left-radius: 2.5rem;
+    border-top-right-radius: 2.5rem;
+    cursor: pointer;
+}
+
+.div-diver img{
+    height: 2rem;
+    margin: 1rem;
+}
+
+.div-con{
+    display: flex;
+    height: fit-content;
+    width: 100%;
+    justify-content: center;
+    border-top: none;
+    border-bottom-right-radius: 2.5rem;
+    border-bottom-left-radius: 2.5rem;
+    background-color: white;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    color: black;
+}
+
+#search-event input{
+    font-size: 2rem;
+    width: 20vw;
+    border-radius: 2.5rem;
+    height: 5vh;
+    padding-left: 2rem;
+}
+
+#table{
+    flex-direction: column;
+    align-items: center;
+}
+
+#table h3{
+    margin: 0;
+}
+
+#search-event img{
+    height: 3.75vh;
+}
+
+#search-event button{
+    border-top-right-radius: 2.5rem;
+    border-bottom-right-radius: 2.5rem;
+    height: 5.5vh;
+    width: 5.5vh;
+    cursor: pointer;
+}
+
+/**Types**/
+#other-div{
+    display: flex;
+    height: fit-content;
+    width: 100%;
+    justify-content: space-evenly;
+    border-radius: 2.5rem;
+    background-color: var(--color-4);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+#other-div li{
+    display: flex;
+    align-items: center;
+}
+
+#other-div input{
+    width: 4rem;
+    height: 2rem;
+    border-radius: 2.5rem;
+    padding-left: 0.5rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+#other-div img{
+    height: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    cursor: pointer;
+}
+
+/* Chrome, Safari, Edge, Opera */
+#other-div input::-webkit-outer-spin-button,
+#other-div input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+#other-div input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/**Calandar**/
+#calendar-div{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 15vh;
+    width: fit-content;
+    height: fit-content;
+    z-index: 4;
+}
+
+#calendar-header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1rem;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    background-color: grey;
+}
+
+#calendar-header div{
+    display: flex;
+    flex-grow: 1;
+    padding-left: 1rem;
+    font-size: 2rem;
+}
+
+#calendar-header p{
+    margin: 0;
+}
+
+#calendar-div img{
+    height: 3rem;
+}
+
+#calendar-close{
+    cursor: pointer;
+}
+
+#date {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.universal-calendar-container {
+    background-color: #c6c6c6;
+    border-radius: .5rem;
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+    padding: 1.5rem;
+}
+
+.calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calandar-btn-fst{
+    transform: rotate(90deg);
+    cursor: pointer;
+}
+
+.calandar-btn-sec{
+    transform: rotate(-90deg);
+    cursor: pointer;
+}
+
+.calendar-btn {
+    cursor: pointer;
+    background: none;
+    padding: 5px 10px;
+    border: none;
+}
+.weekdays-header, .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+.weekdays-header {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.calendar-day {
+    padding: 2rem;
+    border: 1px solid #eee;
+    background-color: #fafafa;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    // Falls deine Tage im JS in ".days-container" gerendert werden,
+    // stellt dieses Styling sicher, dass die Klassen richtig greifen.
+
+    .calendar-day {
+        transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.2s ease;
+
+        // Effekt beim Drüberfahren für unselektierte Tage
+        &:hover:not(.selected-start):not(.selected-end):not(.in-range) {
+            background-color: var(--color-3); // Nutzt dein helles Blau als Hover
+            color: var(--color-7);
+        }
+
+        // 1. Start- und Enddatum (Kräftiges Blau aus deinen Variablen)
+        &.selected-start,
+        &.selected-end {
+            background-color: var(--color-4) !important;
+            color: var(--color-2) !important; // Weißer Text (oder deine helle Textfarbe)
+            font-weight: bold;
+            border-color: var(--color-6);
+
+            // Abrundung links für den Starttag
+            &.selected-start {
+                border-radius: 2.5rem 0 0 2.5rem;
+            }
+
+            // Abrundung rechts für den Endtag
+            &.selected-end {
+                border-radius: 0 2.5rem 2.5rem 0;
+            }
+
+            // Falls Start und Ende am selben Tag liegen
+            &.selected-start.selected-end {
+                border-radius: 2.5rem;
+            }
+
+            &:hover {
+                background-color: var(--color-6) !important; // Dunkleres Blau beim Hovern des ausgewählten Tages
+            }
+        }
+
+        // 2. Die Tage dazwischen (In-Range)
+        &.in-range {
+            background-color: var(--color-3) !important; // Sanftes, helleres Blau
+            color: var(--color-6) !important; // Dunkelblauer Text für guten Kontrast
+            border-radius: 0 !important; // Rechteckig, damit die Auswahl flüssig wirkt
+            border-color: var(--color-4);
+
+            &:hover {
+                background-color: var(--color-4) !important;
+                color: var(--color-2) !important;
+            }
+        }
+    }
+}
+
+/**Table**/
+#event-table {
+    width: 100%;
+    border-radius: 2.5rem;
+    overflow: hidden; /* SCHNEIDET DIE ECKEN DER INNEREN TABELLE AB */
+}
+
+#event-table table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    cursor: pointer;
+    font-size: clamp(10px,0.5vw, 20px);
+    padding: 0.5rem;
+}
+
+#event-table thead tr {
+    background-color: var(--color-4);
+}
+
+/* WICHTIG: border-bottom nur für td und th, nicht für tr! */
+#event-table th, #event-table tbody td {
+    text-align: center;
+    border-bottom: 0.1rem solid grey;
+    padding: 0.25rem; /* Optional: Für bessere Lesbarkeit */
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Entfernt den Strich ganz unten, damit die Rundung sauber aussieht */
+#event-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#event-table tbody {
+    background-color: white;
+}
+
+#event-table tbody tr:nth-child(even) {
+    background-color: #b6c2d6;
+}
+
+#event-table tbody tr:hover{
+    background-color: #97a1b0;
+}
+
+.marker-image {
+    border-radius: 50%;
+    border: 3px solid #95a5a6;
+    background: #95a5a6;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.marker-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.marker-image--event    { border-color: #2ecc71; background: #2ecc71; }
+.marker-image--activity { border-color: #3498db; background: #3498db; }
+.marker-image--private  { border-color: #9b59b6; background: #9b59b6; }
+
+.marker-event {
+    background: #e74c3c;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.marker-activity {
+    background: #3498db;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.marker-private {
+    background: #6ceb42;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+/**event-discription**/
+#event-dis-close {
+    height: 5%;
+    width: 100%;
+    img {
+        height: 100%;
+        width: auto;
+        cursor: pointer;
+    }
+}
+
+#event-dis {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 2rem;
+}
+
+/* ============================================================
+   ERSTE REIHE: Bild | (Buttons + Themen/Hashtags-Box)
+   Grid gleicht die Höhe automatisch an -> Box endet bündig zum Bild
+   ============================================================ */
+#ev-dis-1 {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    gap: 2rem;
+    width: 100%;
+    align-items: stretch; /* WICHTIG: gleicht Höhen automatisch aus */
+}
+
+#ev-dis-1-pic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    img{
+        height: 20vh;
+        width: 20vh;
+        border-radius: 50%;
+        border: 0.125rem solid black;
+    }
+}
+
+/* Rechte Spalte: Buttons oben, Tag-Box füllt den Rest */
+#ev-dis-1-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    justify-content: center;
+    padding-right: 1rem;
+}
+
+#ev-dis-1-but-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ev-dis-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+
+    div {
+        background: white;
+        padding: .5rem;
+        border-radius: 5rem;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    div:hover {
+        cursor: pointer;
+    }
+}
+
+#ev-dis-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    width: 100%;
+    align-items: stretch;
+}
+
+.dis-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+}
+
+/* Tag-Listen: nehmen nur so viel Platz wie nötig */
+#dis-themes,
+#dis-hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 0 0 auto; /* Kein Wachsen, Höhe richtet sich nach Inhalt */
+
+    li {
+        background: #f2f2f2;
+        border: 0.0625rem solid black;
+        border-radius: 5rem;
+        padding: 0.4rem 1rem;
+        white-space: nowrap;
+        color: black;
+    }
+}
+
+/* Info & Beschreibung: wachsen automatisch in den restlichen Platz */
+#dis-info-box,
+#dis-box {
+    flex: 1 1 auto; /* Füllt verbleibenden Platz der Spalte */
+    background: white;
+    border: black solid 0.125rem;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+#dis-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#dis-box {
+    display: flex;
+    align-items: flex-start;
+}
+
+.ev-dis-2-profile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    p {
+        margin: 0;
+        margin-right: 1rem;
+    }
+}
+
+#dis-save-remember.is-saved {
+    background: #2ecc71;
+}
+
+.leaflet-control-zoom{
+    display: none;
+}

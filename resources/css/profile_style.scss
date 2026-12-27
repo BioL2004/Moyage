@@ -1,0 +1,325 @@
+/* Für alle */
+@use './ucss/profile-log.scss' as *;
+@use './ucss/Nav.scss' as *;
+@use './ucss/footer.scss' as *;
+@use 'tailwindcss' as *;
+
+@import 'tailwindcss';
+
+:root {
+    --color-1: #0000ff;
+    --color-2: #ffffff;
+    --color-3: #bfcfff;
+    --color-4: #809fff;
+    --color-6: #001d75;
+    --color-7: #000000;
+    --color-course: #ffffff00;
+    --border: solid clamp(0.1em, 0.1em, 0.1em) black;
+    --dynamic-bg: none;
+    --radius: clamp(.5vw, .5vw, .5vw);
+    --selected-font: 'Outfit', sans-serif;
+    --font-color: #000;
+    --background-color: #ffffff00;
+    --shadow-1: inset 0.5rem 0.5rem 1rem #bebebe, inset -0.5rem -0.5rem 1rem #ffffff00;
+    --shadow-color-1: #bebebe;
+    --shadow-color-2: #ffffff00;
+}
+
+body {
+    margin: 0;
+    background-size: cover;
+    background-image: var(--dynamic-bg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: var(--color-2);
+    background-position: center;
+    font-family: var(--selected-font);
+    font-optical-sizing: auto;
+    font-family: var(--selected-font) !important;
+    font-style: normal;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme {
+    --color-2: #1a1a1a;
+    --color-7: #ffffff;
+    --color-3: #2d3748;
+    --color-8: #393939;
+    --font-color: #fff;
+    --color-course: #00000000;
+    --background-color: #000000a6;
+    --shadow-1: inset .5rem .5rem 1rem #353535, inset -.5rem -.5rem 1rem #0000;
+    --shadow-color-1: #353535;
+    --shadow-color-2: #0000;
+    /* Hier alle Farben überschreiben, die im Darkmode anders sein sollen */
+
+    .content-div {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: var(--font-color);
+        font-family: var(--selected-font) !important;
+    }
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#profile{
+    display: flex;
+    margin-top: 12.5vh;
+    width: 60%;
+    height: fit-content;
+    background: var(--background-color);
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    border-radius: 1.5rem;
+    margin-bottom: 10vh;
+    padding: 1rem;
+}
+
+#profile-pic{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    min-height: 40vh;
+    align-items: center;
+    text-align: center;
+    justify-content: space-around;
+    align-content: center;
+    color: var(--font-color);
+}
+
+#container{
+    display: flex;
+    flex-direction: column;
+    height: 15vh;
+    width: 60%;
+    border-radius: 0.25rem;
+    background: #ffffff00;
+    justify-content: center;
+    overflow-y: hidden;
+
+    box-shadow: var(--shadow-1);
+}
+
+#more{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#box{
+    max-height: 4.5em;
+    overflow: hidden;
+}
+
+.rotate-anm{
+    margin-top: 0.25vh;
+    margin-left: 0.1vw;
+    height: 2vh;
+}
+
+#profile-pic h1{
+    background: #ffffff00;
+    border-radius: 0.25rem;
+    width: fit-content;
+    padding: 0.25rem;
+    padding-left: 1rem;
+    font-size: 1.5rem;
+    padding-right: 1rem;
+
+    box-shadow: var(--shadow-1);
+}
+
+#avatar{
+    height: 15vh;
+    border: solid var(--font-color) 0.2rem;
+    border-radius: 50%;
+}
+
+#profile-info{
+    width: 60%;
+    height: 100%;
+    justify-content: center;
+    text-align: center;
+    align-content: space-around;
+    color: var(--font-color);
+}
+
+#profile-info div{
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: row;
+}
+
+#info, .profile-function{
+    margin-bottom: 5vh;
+    color: var(--font-color);
+}
+
+#info b{
+    background-color: var(--color-2);
+    border-radius: 0.25rem;
+    width: 8rem;
+    height: 3rem;
+    align-content: center;
+    font-size: 1.5rem;
+
+    box-shadow: var(--shadow-1);
+}
+
+#functions{
+    justify-content: center;
+}
+
+.fun-button {
+    text-decoration: none;
+    color: var(--font-color);
+    width: 10vw;
+    height: 4vh;
+    padding: 1rem;
+    align-content: center;
+    border-radius: 0.25rem;
+    background: var(--color-2);
+    border-bottom: solid 0.1rem #465fae;
+    border-right: solid 0.1rem #465fae;
+    box-shadow: var(--shadow-1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-function a:hover, .fun-button:hover{
+    border-bottom: solid 0.1rem #465fae;
+    border-right: solid 0.1rem #465fae;
+    box-shadow:
+    0.25rem 0.25rem 0.5rem var(--shadow-color-1),
+    -0.25rem -0.25rem 0.5rem var(--shadow-color-2);
+}
+
+#profile-message{
+    display: flex;
+    justify-content: center;
+    border-radius: 0.25rem;
+}
+
+#profile-message div{
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem;
+    width: 80%;
+    height: 15vh;
+    background: #ffffff00;
+    border-radius: 0.25rem;
+
+    box-shadow: var(--shadow-1);
+}
+
+
+//Bilder
+
+#profile-content{
+    display: flex;
+    height: fit-content;
+    width: 60%;
+    background-color: var(--background-color);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    border-radius: 1.5rem;
+    margin-bottom: 10vh;
+}
+
+.post-grid{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    border-radius: 0.25rem;
+    box-shadow: var(--shadow-1);
+    padding: 1rem;
+    width: 100%;
+    min-height: 60vh;
+    gap: 0.1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.post-item{
+    height: 4rem;
+    width: 4rem;
+    border-radius: 1rem;
+
+    &:hover{
+        transform:scale(1.1);
+    }
+}
+
+.no-posts{
+    display:flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    color: var(--font-color);
+}
+
+//Posten Field
+#banner-div{
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 15vh;
+    width: 60%;
+    height: 80vh;
+    z-index: 2;
+    background-color: var(--color-2);
+    border-radius: 1rem;
+}
+
+#up-header{
+    width: 100%;
+    height: 5vh;
+    display: flex;
+    justify-content: end;
+    padding-right: 1rem;
+    padding-top: 0.25rem;
+}
+
+#up-c svg{
+    cursor: pointer;
+}
+
+#up-buttons{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-1);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin: 1rem;
+}
+
+.up-select{
+    border-radius: 1rem;
+    width: 30%;
+    height: 100%;
+    border: 0.1rem solid var(--font-color);
+    margin-bottom: 1.5rem;
+    box-shadow: 0.25rem 0.25rem var(--shadow-color-1);
+    cursor: pointer;
+
+    &:hover{
+        box-shadow: 0.125rem 0.125rem var(--shadow-color-1);
+    }
+}

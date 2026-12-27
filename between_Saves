@@ -1,0 +1,83 @@
+events:
+
+            <div id="event-box">
+                <!--Tabelle-->
+                <div id="event-table">
+                    <div id="event-filter">
+                        <input type="text" name="keywords" id="keywords">
+                        <ul id="event-types">
+                            <li>Konzerte<input type="checkbox"></li>
+                            <li>Patys & Clubs<input type="checkbox"></li>
+                            <li>Feste<input type="checkbox"></li>
+                            <li>Ausstellungen<input type="checkbox"></li>
+                            <li>Messen<input type="checkbox"></li>
+                            <li>Flohmärkte<input type="checkbox"></li>
+                            <li>Workshops<input type="checkbox"></li>
+                        </ul>
+                        <ul id="event-theme">
+                            <li>Comedy<input type="checkbox"></li>
+                            <li>Tech<input type="checkbox"></li>
+                            <li>Networking<input type="checkbox"></li>
+                            <li>Gaming<input type="checkbox"></li>
+                            <li>Musik<input type="checkbox"></li>
+                            <li>Kultur<input type="checkbox"></li>
+                            <li>Food & Drink<input type="checkbox"></li>
+                            <li>Familie & Kinder<input type="checkbox"></li>
+                        </ul>
+                        <div><p>Eintrittspreis:</p> <input name="min-fee" type="number"> <p>-</p> <input name="max-fee" type="number"></div>
+                        <div><p>Besucherzahl:</p> <input name="min-visitors" type="number"> <p>-</p> <input name="max-visitors" type="number"></div>
+                        <div><p>Zeitraum:</p> <input name"date" type="date"></div>
+                        <div id="">
+                        </div>
+                    </div>
+                </div>
+
+                <!--Map + Search-->
+                <div id="event-search">
+                    <div id="event-search-input">
+                        <input type="combobox" id="city-search" placeholder="Bundesland, Stadt, Event">
+                    </div>
+                    <div id="event-map-div">
+                        <!--
+                        <div id="map-container" data-mode="full-utility">
+                            <svg id="svg-germany" viewBox="0 0 500 1000" style="width: 100%; height: auto; max-height: 100vh; padding-right: 10vh; padding-top: 15vh;">
+                                @foreach(($region['regions'] ?? []) as $key => $info)
+                                    <path
+                                        id="bl-{{ $key }}"
+                                        class="bl-path"
+                                        d="{{ $info['data'] }}"
+                                        data-name="{{ $info['name'] }}"
+                                        style="fill: #ddd; stroke: #fff; stroke-width: 1; cursor: pointer; transition: fill 0.2s;"
+                                    />
+                                @endforeach
+                            </svg>
+                            <svg id="svg-detail" style="width: 100%; position: absolute; top: 0; left: 0; display: none; opacity: 0;"></svg>
+                            <div id="loader" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20;">
+                                <div class="spinner">Lade Detailkarte...</div>
+                            </div>
+                        </div>-->
+                        <div id="map-container" data-mode="profile" style="position: relative; width: 100%; min-height: 500px; background: #f9f9f9; border-radius: 8px; overflow: hidden;">
+                            <div id="map-tooltip" style="z-index: 1000; position: fixed; display: none; background: rgba(0,0,0,0.85); color: white; padding: 6px 12px; border-radius: 4px; pointer-events: none; font-size: 13px; font-weight: 600; white-space: nowrap; transform: translate(-50%, -100%); transition: opacity 0.2s;"></div>
+
+                            <svg id="svg-germany" viewBox="0 0 500 1000" style="width: 100%; height: auto; max-height: 100vh; padding-right: 10vh; padding-top: 15vh;">
+                                @foreach(($region['regions'] ?? []) as $key => $info)
+                                    <path
+                                        id="bl-{{ $key }}"
+                                        class="bl-path"
+                                        d="{{ $info['data'] }}"
+                                        data-name="{{ $info['name'] }}"
+                                        style="fill: #ddd; stroke: #fff; stroke-width: 1; cursor: pointer; transition: fill 0.2s;"
+                                    />
+                                @endforeach
+                            </svg>
+
+                            <svg id="svg-detail" style="width: 100%; position: absolute; top: 0; left: 0; display: none; opacity: 0;"></svg>
+
+                            <div id="loader" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20;">
+                                <div class="spinner">Lade Detailkarte...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+

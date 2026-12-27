@@ -1,0 +1,83 @@
+#div-footer-div{
+    display: flex;
+    flex-direction: column;
+}
+
+#footer-divider{
+    width: 100%;
+    height: 10vh;
+    z-index: 1;
+    background-image: linear-gradient(to bottom, var(--color-course) 0%, #00000000 50%);
+    position: relative;
+}
+
+#div-footer{
+    width: 100%;
+    height: 50vh;
+    font-weight: 60vh;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+#footer{
+    width: 80%;
+    height: 40vh;
+    margin-top: 5vh;
+    display: flex;
+}
+
+#Logo-footer{
+    width: 33%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#logo-foo{
+    width: auto;
+    height: 10vh;
+    margin-top: 5vh;
+    justify-content: center;
+}
+
+.icon{
+    width: auto;
+    height: 5vh;
+    margin: 2vh;
+    color: var(--color-7);
+}
+
+#Kontakt-footer{
+    width: 34%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: clamp(1em, 1.5vw, 2em);
+    color: white;
+}
+
+#Kontakt-footer p{
+    margin: 0.5vh;
+}
+
+#Others-footer{
+    width: 33%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-7);
+    font-size: clamp(1em, 1.5vw, 2em);
+    flex-direction: column;
+}
+
+#Others-footer a{
+    margin: 0.5vh;
+    text-decoration: none;
+    color: white;
+}

@@ -1,0 +1,230 @@
+#div-sceneAnm{
+  padding-top: 10vh;
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-2);
+}
+
+#wrapper{
+  position: relative; /* WICHTIG */
+  height: 70vh;
+  width: 20%;
+  cursor: pointer;
+  color: var(--color-7);
+}
+
+#scene-container{
+  width: 100%;
+  height: 100%;
+}
+
+#scene-container canvas{
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#hide-div{
+  position: absolute;
+  top: 25vh;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+  opacity: 0; /* Start unsichtbar */
+  color: var(--color-7); /* FIX */
+  height: 30vh;
+}
+
+#hide-div-txt{
+  font-size: 1rem;
+  font-family: "Roboto Mono", monospace;
+  margin-top: 20vh;
+}
+
+#Con5{
+  width: 100%;
+  height: 100vh;
+  background-color: var(--color-2);
+}
+
+/* Discription: Map */
+#Con2{
+  width: 100%;
+  height: auto;        /* FIX: statt 50vh */
+  min-height: 100vh;   /* FIX: trägt sticky Map korrekt */
+  background-color: var(--color-2);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  overflow: clip;      /* optionaler Hard-Lock gegen "rausmalen" (falls Probleme: hidden) */
+}
+
+#Scene{
+  position: sticky;
+  margin-top: 8vh;
+  margin-bottom: 10vh;
+  width: 50%;
+  height: 90vh; /* muss gesetzt sein */
+  top: 13vh;
+  left: 5vw;
+  z-index: 0;   /* FIX: Map liegt nicht über nachfolgenden Sektionen */
+}
+
+/* Con2 Text */
+#div-Txt{
+  position: relative; /* FIX: z-index greift */
+  z-index: 1;         /* Text über der Map */
+  width: 40%;
+  height: 500vh;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(50px);
+}
+
+#c2t1{
+  margin-top: 35vh;
+  margin-bottom: 50vh;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+#c2t1-0{
+  margin-bottom: 54vh;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+#c2t1-1{
+  margin-bottom: 40vh;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+#c2t2{
+  margin-bottom: 54vh;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+#c2t2-1{
+  margin-bottom: 40vh;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+#c2t3{
+  margin-bottom: 40vh;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+#c2t4{
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--color-7);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+body{
+  background-image: url("/IMG/PIC/PreIm.png");
+}
+
+#Con{
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* WText */
+#Con1{
+  position: relative;
+  width: 30vw;
+  height: 35vh;
+  backdrop-filter: blur(7vh);
+  box-shadow: .8vh .8vh .8vh 0 rgb(0, 0, 0), 0 .6vh 2vh 0 rgba(0, 0, 0, 0.231);
+  border-radius: clamp(1vw, 1vw, 1vw);
+}
+
+#Con1 p{
+  font-family: "Permanent Marker", cursive;
+  font-style: normal;
+}
+
+#t1{
+  font-size: clamp(10vh, 10vh, 10vh);
+  position: absolute;
+  top: -10vh;
+  left: 2vw;
+}
+
+#t2{
+  font-size: clamp(5vh, 5vh, 5vh);
+  position: absolute;
+  top: 10vh;
+  left: 12.25vw;
+}
+
+#Con1-Txt{
+  position: absolute;
+  top: 14vh;
+  left: 14vw;
+  width: 20%;
+  height: 8vh;
+  perspective: 800px;
+}
+
+#Con1-Txt p{
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: "Permanent Marker", cursive;
+  font-size: clamp(8vh, 8vh, 8vh);
+  opacity: 0;
+  transform: rotateX(90deg);
+  transform-origin: center;
+  display: none; /* alle erstmal aus */
+}
+
+#divider{
+  position: absolute;
+  height: 10vh;
+  width: 100vw;
+  top: 90vh;
+  background: linear-gradient(to top,rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 100%);
+}
+

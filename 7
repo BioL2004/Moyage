@@ -1,0 +1,186 @@
+// Globaler Cache für die Kartendaten
+const mapCache = {};
+// Speichert, ob wir auf 'germany' sind oder in einem Bundesland (Wert ist dann die data-id)
+let currentMapLayer = 'germany';
+
+async function initGermanyMap() {
+    const container = document.getElementById('svg-germany');
+    const tooltip = document.getElementById('map-tooltip');
+
+    if (!container || !tooltip) return;
+
+    try {
+        // 1. Deutschlandkarte laden
+        const response = await fetch('/json/regions/germany/germany');
+        if (!response.ok) throw new Error(`Server-Fehler: ${response.status}`);
+        const germanyData = await response.json();
+
+        mapCache['germany'] = germanyData;
+        currentMapLayer = 'germany';
+
+        // 2. Deutschlandkarte rendern
+        renderMapData(container, tooltip, germanyData);
+
+    } catch (error) {
+        console.error('Fehler beim Laden der Deutschlandkarte:', error);
+        container.innerHTML = `<p style="color: red; padding: 1rem;">Karte konnte nicht geladen werden.</p>`;
+    }
+}
+
+/**
+ * Zeichnet das SVG basierend auf den JSON-Daten in den Container
+ */
+function renderMapData(container, tooltip, mapData) {
+    if (!mapData || !mapData.regions) {
+        console.error("Ungültige Kartendaten übergeben:", mapData);
+        container.innerHTML = `<p style="color: red; padding: 1rem;">Fehler: Ungültiges Kartenformat.</p>`;
+        return;
+    }
+
+    let viewBox = "0 0 800 600"; // Standard-Fallback
+    if (mapData.metadata && mapData.metadata.viewBox) {
+        viewBox = mapData.metadata.viewBox;
+    } else {
+        console.warn("Warnung: Keine 'metadata.viewBox' in dieser JSON gefunden. Nutze Standard-Fallback.");
+    }
+
+    let svgHtml = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="100%">`;
+
+    // Generiert die Pfade
+    Object.keys(mapData.regions).forEach(key => {
+        const region = mapData.regions[key];
+        if (region && region.type === 'path') {
+            svgHtml += `
+                <path
+                    d="${region.data}"
+                    id="region-${key}"
+                    class="map-region"
+                    data-id="${key}"
+                    data-name="${region.name || key}"
+                ></path>
+            `;
+        }
+    });
+
+    svgHtml += `</svg>`;
+    container.innerHTML = svgHtml;
+
+    // Events an die frisch erzeugten Pfade binden
+    setupMapInteractivity(container, tooltip);
+}
+
+function setupMapInteractivity(container, tooltip) {
+    const regions = container.querySelectorAll('.map-region');
+    const wrapper = document.getElementById('map-wraper');
+
+    regions.forEach(region => {
+        // Tooltip beim Hovern
+        region.addEventListener('mouseenter', (e) => {
+            tooltip.textContent = e.target.dataset.name;
+            tooltip.style.display = 'block';
+        });
+
+        region.addEventListener('mousemove', (e) => {
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            tooltip.style.left = `${x + 15}px`;
+            tooltip.style.top = `${y + 15}px`;
+        });
+
+        region.addEventListener('mouseleave', () => {
+            tooltip.style.display = 'none';
+        });
+
+        // Klick-Logik mit Erkennung über data-id
+        region.addEventListener('click', async (e) => {
+            const id = e.target.dataset.id;     // z.B. 'baden-wuerttemberg'
+            const name = e.target.dataset.name; // Nur für Anzeigen/Logs
+
+            tooltip.style.display = 'none';
+
+            // Custom-Event feuern
+            const event = new CustomEvent('regionChanged', {
+                detail: { id: id, name: name, currentLayer: currentMapLayer }
+            });
+            document.dispatchEvent(event);
+
+            // ==========================================
+            // DRILLDOWN SCHRITT 1: Klick auf ein Bundesland
+            // ==========================================
+            if (currentMapLayer === 'germany') {
+                currentMapLayer = id; // Setzt die Ebene auf die ID des Bundeslandes
+
+                // Wenn Karte bereits im Cache, direkt rendern
+                if (mapCache[id]) {
+                    renderMapData(container, tooltip, mapCache[id]);
+                    updateBackButton(true, container, tooltip);
+                    return;
+                }
+
+                // Ansonsten frisch vom Laravel-Loader holen
+                try {
+                    container.innerHTML = `<p style="padding: 1rem;">Lade Landkreise für ${name}...</p>`;
+
+                    // Wir nutzen hier knallhart die bereinigte id aus data-id für den Fetch
+                    const response = await fetch(`/json/regions/germany/germany/${id}.json`);
+                    if (!response.ok) throw new Error(`Status: ${response.status}`);
+
+                    const regionMapData = await response.json();
+                    mapCache[id] = regionMapData;
+
+                    renderMapData(container, tooltip, regionMapData);
+                    updateBackButton(true, container, tooltip);
+
+                } catch (error) {
+                    console.error(`Fehler beim Laden der Bundesland-Karte (${id}):`, error);
+                    container.innerHTML = `<p style="color: red; padding: 1rem;">Karte konnte nicht geladen werden.</p>`;
+                    setTimeout(() => {
+                        currentMapLayer = 'germany';
+                        renderMapData(container, tooltip, mapCache['germany']);
+                    }, 2000);
+                }
+            }
+            // ==========================================
+            // DRILLDOWN ENDE: Klick auf einen Landkreis
+            // ==========================================
+            else {
+                // Hier stoppt der Drilldown. Du hast das Bundesland bereits erkannt und bist nun im Landkreis.
+                console.log(`Ebene 2 erreicht! Erkannter Landkreis-ID: ${id} (${name}) im Bundesland: ${currentMapLayer}`);
+
+                // Hier kannst du jetzt deine finale Aktion für den Landkreis ausführen, z.B.:
+                // alert(`Landkreis ausgewählt: ${name}`);
+            }
+        });
+    });
+}
+
+/**
+ * Erzeugt oder löscht den "Zurück"-Button
+ */
+function updateBackButton(show, container, tooltip) {
+    let btn = document.getElementById('map-back-btn');
+
+    if (show) {
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.id = 'map-back-btn';
+            btn.textContent = '← Zurück zur Gesamtansicht';
+            btn.style.cssText = 'position: absolute; top: 20px; left: 20px; z-index: 10; padding: 10px 15px; background: #001d75; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;';
+
+            btn.addEventListener('click', () => {
+                currentMapLayer = 'germany';
+                renderMapData(container, tooltip, mapCache['germany']);
+                updateBackButton(false, container, tooltip);
+            });
+
+            const wrapper = document.getElementById('map-wraper');
+            if (wrapper) wrapper.appendChild(btn);
+        }
+    } else {
+        if (btn) btn.remove();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', initGermanyMap);

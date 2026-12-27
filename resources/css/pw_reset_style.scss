@@ -1,0 +1,67 @@
+/* Für alle */
+@import './ucss/profile-log.scss';
+@import './ucss/Nav.scss';
+@import './ucss/footer.scss';
+@import 'tailwindcss';
+
+:root {
+    --color-1: #0000ff;
+    --color-2: #ffffff;
+    --color-3: #bfcfff;
+    --color-4: #809fff;
+    --color-6: #001d75;
+    --color-7: #000000;
+    --color-course: #ffffff;
+    --border: solid clamp(0.1em, 0.1em, 0.1em) black;
+    --radius: clamp(.5vw, .5vw, .5vw);
+}
+
+body {
+    margin: 0;
+    background-size: cover;
+    background-image: url('/images/pic/Background.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    overflow-x: hidden;
+}
+
+/* Spezifisch */
+
+#div-password{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#password-box{
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    width: 60vh;
+    height: 50vh;
+    padding: 2rem;
+    background-color: #001d75dc;
+    border: solid var(--color-2) .1em;
+    border-radius: var(--radius);
+    animation: fadeIn .6s ease;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#password-box h2 {
+    margin: 0;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-2);
+    font-size: 1.5rem;
+}
+

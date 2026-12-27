@@ -1,0 +1,93 @@
+#Con3{
+    display: flex;
+    width: 100%;
+    height: 60vh;
+    align-items: center;
+    background-color: var(--color-2);
+     flex-direction: column;
+}
+
+#AnMe{
+    display:flex;
+    width: 60%;
+    height: 60vh;
+    background-color: #ff0000;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+#AnMe-Txt{
+    width: 80%;
+    background-color: aliceblue;
+}
+
+#Con4{
+    position: relative;
+    width:100%;
+    height:auto;
+    z-index;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-2);
+}
+#carousel {
+    width: 90%;
+    display: flex;
+    overflow: hidden;
+    background-color: var(--color-2);
+}
+
+.carousel::-webkit-scrollbar{
+    display: none;
+}
+
+.group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding-right: 1em;
+    animation: spin 100s infinite linear;
+}
+
+.card{
+    margin-top: 2vh;
+    margin-bottom: 1vh;
+    flex: 0 0 5em;
+    height: 50vh;
+    font-size: 3rem;
+    border-radius: .2em;
+    text-align: center;
+    align-content: center;
+    border-radius: 5vh;
+}
+
+.card:hover{
+    transform: scale(1.05);
+    transition: transform .3s ease-in-out;
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    from {translate: 0;}
+    to {translate: -100%;}
+}
+
+#filter-left, #filter-right{
+    position: absolute;
+    top: 0;
+    height: 52.5vh;
+    width: 5%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#filter-left{ left: 0; }
+
+#filter-right{
+    right: 0;
+    margin-left: 0; /* raus damit */
+}
+

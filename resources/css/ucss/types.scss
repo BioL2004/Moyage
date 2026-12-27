@@ -1,0 +1,95 @@
+#dis-hashtags, #event-types, #dis-themes, #event-theme, #other-div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+
+    list-style-type: none;
+    font-size: 1.5rem;
+    padding: 0;
+}
+
+#dis-hashtags p, #dis-themes p, #event-types p, #event-theme p{
+    cursor: pointer;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+#dis-hashtags li, #dis-themes li, #event-types li, #event-theme li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    background-color: var(--color-8);
+    color: var(--color-7);
+    padding: 0.5rem 1rem;
+    border-radius: 2.5rem;
+    border: solid 0.15rem var(--color-7);
+    transition: all 0.2s ease;
+    user-select: none;
+
+    // Die unsichtbare Checkbox
+    input[type="checkbox"] {
+        display: none;
+    }
+
+    // Wenn das LI aktiv/ausgewählt ist
+    &:has(input[type="checkbox"]:checked) {
+        background-color: var(--color-4);
+        color: var(--color-2);
+        border-color: var(--color-6);
+        font-weight: bold;
+    }
+
+    // --- DER ANIMIERTE UNTERSTRICH FÜR DAS P-TAG ---
+    .animated-underline {
+        margin: 0;
+        display: inline-block;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor; // Ändert die Farbe dynamisch mit (wird weiß im aktiven Zustand)
+
+            // Startzustand: Unsichtbar auf der rechten Seite zusammengezogen
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+    }
+
+    // ZUSTAND 1: Linien-Animation beim Drüberhovern
+    &:hover .animated-underline::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+
+    // ZUSTAND 2: DAUERHAFT UNTERSTRICHEN WENN GEKLICKT (Checkbox ist checked)
+    // Das sorgt dafür, dass der Strich bleibt und sich nicht mehr nach rechts verzieht
+    &:has(input[type="checkbox"]:checked) .animated-underline::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+}
+
+#dis-hashtags > *, #dis-themes > *, #event-types > *, #event-theme > *{
+    flex: 1 1 min(7em, 1fr);
+    max-width: 15rem;
+    text-align: center;
+}
+
+#dis-box{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: auto;
+    padding: 1rem;
+
+}

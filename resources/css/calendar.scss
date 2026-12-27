@@ -1,0 +1,934 @@
+@use './ucss/profile-log.scss' as *;
+@use './ucss/Nav.scss' as *;
+@use './ucss/footer.scss' as *;
+
+// ── CSS Variablen ──────────────────────────────────────────────
+:root {
+    --color-1: #0000ff;
+    --color-2: #ffffff;
+    --color-3: #bfcfff;
+    --color-4: #809fff;
+    --color-6: #001d75;
+    --color-7: #000000;
+    --color-8: #eee;
+    --color-course: #ffffff00;
+    --border: solid clamp(0.1em, 0.1em, 0.1em) black;
+    --radius: clamp(.5vw, .5vw, .5vw);
+    --dynamic-bg: none;
+}
+
+// ── Base ───────────────────────────────────────────────────────
+body {
+    margin: 0;
+    background-size: cover;
+    background-image: var(--dynamic-bg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: var(--color-2);
+    background-position: center;
+    font-family: var(--selected-font);
+    font-optical-sizing: auto;
+    font-style: normal;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+html.dark-theme,
+body.dark-theme {
+    --color-2: #1a1a1a;
+    --color-7: #ffffff;
+    --color-3: #2d3748;
+    --color-8: #393939;
+    --color-course: #00000000;
+
+    .content-div {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: var(--color-7);
+    }
+}
+
+// ── Layout ─────────────────────────────────────────────────────
+#calendar {
+    margin-top: 15vh;
+    height: 82vh;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#add-button {
+    height: 5vh;
+    width: 5vh;
+    background-color: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    position: fixed;
+    top: 70vh;
+    left: 80vw;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    transition: all 1s ease;
+
+    &:hover {
+        height: 7vh;
+        width: 7vh;
+        box-shadow: 10px 9px 17px 0px #000000;
+    }
+
+    img {
+        width: 80%;
+        height: auto;
+        align-self: center;
+    }
+}
+
+// ── Datumsauswahl (Event-Kalender) ─────────────────────────────
+#calendar-div {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 15vh;
+    width: fit-content;
+    height: fit-content;
+    z-index: 4;
+
+    img { height: 1rem; }
+}
+
+#calendar-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1rem 1rem 0 0;
+    background-color: grey;
+
+    div {
+        display: flex;
+        flex-grow: 1;
+        padding-left: 1rem;
+        font-size: 2rem;
+    }
+
+    p { margin: 0; }
+}
+
+#calendar-close { cursor: pointer; }
+
+#date {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+// ── Universal Kalender ─────────────────────────────────────────
+.universal-calendar-container {
+    background-color: white;
+    border-radius: .5rem;
+    padding: 1.5rem;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10vh;
+}
+
+.calendar-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    height: 10vh;
+    flex-shrink: 0;
+
+    .month-title {
+        margin: 0 2rem;
+    }
+}
+
+.calendar-btn {
+    cursor: pointer;
+    background: none;
+    padding: 5px 10px;
+    border: none;
+
+    img { height: 3rem; }
+}
+
+.calandar-btn-fst { transform: rotate(90deg); }
+.calandar-btn-sec { transform: rotate(-90deg); }
+
+.weekdays-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-2);
+    border: solid black 0.125rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+    flex-shrink: 0;
+
+    div {
+        background: grey;
+        height: 4vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+    }
+}
+
+// ── Kalender Grid ──────────────────────────────────────────────
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    flex: 1;
+    overflow: hidden;
+}
+
+.calendar-day {
+    padding: 2rem;
+    border: 1px solid #eee;
+    background-color: #fafafa;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-radius 0.2s ease;
+
+    &:hover:not(.selected-start):not(.selected-end):not(.in-range) {
+        background-color: var(--color-3);
+        color: var(--color-7);
+    }
+
+    &.selected-start,
+    &.selected-end {
+        background-color: var(--color-4) !important;
+        color: var(--color-2) !important;
+        font-weight: bold;
+        border-color: var(--color-6);
+    }
+
+    &.selected-start { border-radius: 2.5rem 0 0 2.5rem; }
+    &.selected-end   { border-radius: 0 2.5rem 2.5rem 0; }
+    &.selected-start.selected-end { border-radius: 2.5rem; }
+
+    &.in-range {
+        background-color: var(--color-3) !important;
+        color: var(--color-6) !important;
+        border-radius: 0 !important;
+        border-color: var(--color-4);
+
+        &:hover {
+            background-color: var(--color-4) !important;
+            color: var(--color-2) !important;
+        }
+    }
+}
+
+// ── Eintrags-Kalender ──────────────────────────────────────────
+.calendar-day--entries {
+     .day-entries {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-content: flex-start;
+        gap: 0.2rem;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .day-entry {
+        font-size: 0.7rem;
+        color: white;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 0.85;
+            filter: brightness(1.1);
+        }
+
+        &.day-entry--image {
+            flex: 0 0 auto;
+            width: clamp(1.6rem, 3vw, 2.6rem);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: solid 0.1em var(--color-7);
+            background-color: var(--color-8);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}
+
+// ── Eintrags-Kalender ──────────────────────────────────────────
+#add-event{
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    align-self: center;
+    z-index: 6;
+    display: none;
+    height: fit-content;
+    width: 40vw;
+    flex-direction: column;
+    position: fixed;
+}
+
+#header{
+    width: 40vw;
+    background-color: grey;
+    border-top-left-radius: .5rem;
+    border-top-right-radius: .5rem;
+    padding-right: 0.25rem;
+    display: flex;
+}
+
+#header div{
+    width: fill;
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+#header img{
+    cursor: pointer;
+    height: 2rem;
+}
+
+#back-btn{
+    justify-self: start;
+    flex-grow: 0;
+    margin-left: 0.25rem;
+    rotate: 90deg;
+}
+
+#modes{
+    height: 38vh;
+    width: 40vw;
+    background: white;
+    border: grey 0.125rem solid;
+    border-bottom-right-radius: .5rem;
+    border-bottom-left-radius: .5rem;
+}
+
+#event-modes, #mode-details, #theme-dis, #discriptions{
+    display: none;
+    position: relative;
+    justify-content: space-evenly;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+}
+
+#theme-dis{
+    justify-content: center;
+    align-items: center;
+}
+
+#event-modes{
+    display: flex;
+}
+
+.add-event-type{
+    border: grey 0.125rem solid;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 3rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 2rem;
+    cursor: pointer;
+    height: 23vh;
+    width: 6vw;
+    background: white;
+    transition: 1s ease;
+
+    &:hover{
+        transform: scale(1.1);
+        transition: all 1s ease;
+        background: var(--color-1);
+    }
+}
+
+.add-event-type img{
+    height: 5rem;
+    width: 5rem;
+}
+
+.add-event-type p{
+    margin-bottom: 0;
+}
+
+// ── Settings ──────────────────────────────────────────
+#event-pic{
+    border-radius: 50%;
+    height: 24vh;
+    width: 24vh;
+    cursor: pointer;
+    border: solid black 0.125rem;
+}
+
+#event-pic-input{
+    z-index: 1;
+    width: 24vh;
+    height: 24vh;
+    border-radius: 50%;
+    background-color: none;
+    border: none;
+    position: absolute;
+    cursor: pointer;
+    opacity: 0;
+}
+
+#event-pic-div{
+    position: relative;
+    display: flex;
+    height: fit-content;
+    width: fit-content;
+    justify-content: center;
+    align-items: center;
+}
+
+.f1-details{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+#f11-details{
+    flex-direction: column;
+    align-items: center;
+}
+
+#f11-details button{
+    border: none;
+    display: flex;
+    height: fit-content;
+    width: fit-content;
+    background: none;
+}
+
+.form-group {
+    display: flex;
+    position: relative;
+    color: var(--color-7);
+    align-items: center;
+}
+
+.form-group input {
+    font-size: 1.5rem;
+    width: 85%;
+    padding: 1rem;
+    background: none;
+    border: solid white .1em;
+    border-radius: var(--radius);
+    background: grey;
+    color: var(--color-7);
+}
+
+.form-group label {
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    padding: 0 .5rem;
+    transition: .2s;
+    pointer-events: none;
+    color: var(--color-7);
+}
+
+.form-p{
+    margin: 0;
+}
+
+.f1-details p{
+    font-size: 1.5rem;
+    padding: 1rem;
+    color: var(--color-2);
+    margin-right: -.5rem;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    display: none;
+}
+
+.next{
+    position: absolute;
+    top: 85%;
+    left:90%;
+    width: 4vh;
+    height: 4vh;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: 1s ease;
+}
+
+.next img{
+    height: 100%;
+    width: 100%;
+    transition: 1s ease;
+}
+
+.next:hover{
+    transform: scale(1.1);
+    transition: 1s ease;
+}
+
+#back-btn{
+    display: none;
+}
+
+#specs{
+    display: flex;
+    width: 100%;
+    height: fit-content;
+}
+
+#event-types, #event-theme, #other-div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+
+    list-style-type: none;
+    padding: 0;
+}
+
+#event-types p, #event-theme p{
+    cursor: pointer;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+#event-types li, #event-theme li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    background-color: var(--color-8);
+    color: var(--color-7);
+    padding: 0.5rem 1rem;
+    border-radius: 2.5rem;
+    border: solid 0.15rem var(--color-7);
+    transition: all 0.2s ease;
+    user-select: none;
+
+    // Die unsichtbare Checkbox
+    input[type="checkbox"] {
+        display: none;
+    }
+
+    // Wenn das LI aktiv/ausgewählt ist
+    &:has(input[type="checkbox"]:checked) {
+        background-color: var(--color-4);
+        color: var(--color-2);
+        border-color: var(--color-6);
+        font-weight: bold;
+    }
+
+    // --- DER ANIMIERTE UNTERSTRICH FÜR DAS P-TAG ---
+    .animated-underline {
+        margin: 0;
+        display: inline-block;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor; // Ändert die Farbe dynamisch mit (wird weiß im aktiven Zustand)
+
+            // Startzustand: Unsichtbar auf der rechten Seite zusammengezogen
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+    }
+
+    // ZUSTAND 1: Linien-Animation beim Drüberhovern
+    &:hover .animated-underline::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+
+    // ZUSTAND 2: DAUERHAFT UNTERSTRICHEN WENN GEKLICKT (Checkbox ist checked)
+    // Das sorgt dafür, dass der Strich bleibt und sich nicht mehr nach rechts verzieht
+    &:has(input[type="checkbox"]:checked) .animated-underline::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+}
+
+#event-types > *, #event-theme > *{
+    flex: 1 1 min(7em, 1fr);
+    max-width: 15rem;
+    text-align: center;
+}
+
+#submit{
+    position: absolute;
+    top: 85%;
+    left:90%;
+    width: 4vh;
+    height: 4vh;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: 1s ease;
+
+    &:hover{
+        transform: scale(1.1);
+        transition: 1s ease;
+    }
+}
+
+#submit button{
+    border: none;
+    background: none;
+    width: 100%;
+    height: 100%;
+}
+
+#submit img{
+    width: 100%;
+    height: 100%;
+}
+
+.dis-txt{
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 50%;
+}
+
+.text-box{
+    border: solid .125rem cornflowerblue;
+    width: 30vw;
+    height: 7.5vh;
+    border-radius: .5rem;
+    padding: 1rem;
+    resize: none;
+}
+
+.dis-txt label{
+    font-size: 1.5rem;
+    position: absolute;
+    top: -1.5rem;
+    left: 1rem;
+    transform: translateY(-50%);
+    padding: 0 .5rem;
+    transition: .2s;
+    pointer-events: none;
+}
+
+.dis-txt span{
+    position: absolute;
+    top: 105%;
+    left: 92.5%;
+}
+
+// ── Responsive ─────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+#calendar {
+    margin-top: clamp(5rem, 12vh, 9rem);
+    height: auto;
+    min-height: 82vh;
+}
+
+.universal-calendar-container {
+    padding: clamp(0.25rem, 2vw, 1.5rem);
+    margin-bottom: 6rem;
+}
+
+.weekdays-header,
+.calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+.calendar-grid { grid-template-rows: repeat(6, minmax(clamp(3.5rem, 10vh, 7rem), 1fr)); }
+.weekdays-header div { font-size: clamp(0.8rem, 2vw, 2rem); min-height: 2rem; }
+.calendar-day { padding: clamp(0.2rem, 1.5vw, 2rem); min-width: 0; }
+
+#add-button {
+    top: auto;
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+
+    &:hover { width: 4rem; height: 4rem; }
+}
+
+#calendar-div { max-width: 95vw; }
+
+// ── Termin-Overlay ─────────────────────────────────────────────
+#add-event {
+    width: min(95vw, 48rem);
+    max-height: 90vh;
+    max-height: 90dvh;
+}
+
+#header { width: 100%; flex-shrink: 0; }
+
+#modes {
+    width: 100%;
+    height: clamp(20rem, 55vh, 32rem);
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#event-modes { gap: 0.75rem; padding: 0.75rem; }
+
+.add-event-type {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: clamp(0.5rem, 2vw, 2rem);
+    font-size: clamp(0.9rem, 2vw, 1.75rem);
+}
+
+.add-event-type img {
+    width: clamp(2.5rem, 8vw, 5rem);
+    height: clamp(2.5rem, 8vw, 5rem);
+}
+
+#event-pic,
+#event-pic-input {
+    width: min(24vh, 40vw);
+    height: min(24vh, 40vw);
+}
+
+#event-types > *, #event-theme > * { flex: 1 1 7em; }
+
+.next, #submit {
+    top: auto;
+    left: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.text-box { width: 90%; min-height: 5rem; }
+
+// ── Smartphone ─────────────────────────────────────────────────
+@media (max-width: 640px) {
+    body { background-attachment: scroll; }
+
+    #calendar { width: 100%; }
+
+    .calendar-navigation .month-title { margin: 0 0.5rem; font-size: 1.25rem; }
+    .calendar-btn img { height: 2rem; }
+
+    .calendar-day { font-size: 0.8rem; }
+    .calendar-day--entries .day-entry.day-entry--image { width: 1.2rem; }
+
+    #calendar-header div { font-size: 1.25rem; }
+
+    .f1-details { flex-wrap: wrap; }
+    .f1-details p,
+    .form-group input,
+    .form-group label { font-size: 1rem; }
+    .form-group input { width: 100%; min-width: 0; padding: 0.75rem; }
+}
+
+// ── Feste Position der Monatspfeile ────────────────────────────
+.calendar-navigation .month-title {
+    width: 11em;
+    flex-shrink: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.calendar-btn { flex-shrink: 0; }
+
+// ── Position Add-Button ────────────────────────────────────────
+#calendar { position: relative; }
+
+#add-button {
+    position: fixed;
+    top: auto;
+    left: auto;
+    right: calc(1.5rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        width: 3.5rem;
+        height: 3.5rem;
+        transform: scale(1.15);
+    }
+}
+
+// Ab Tablet: oben rechts am Kalender
+@media (min-width: 641px) {
+    #add-button {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        bottom: auto;
+        border: 0.125rem solid black;
+    }
+}
+
+
+// ── Ausklappbare Leiste links ──────────────────────────────────
+#day-drawer {
+    position: fixed;
+    left: 0;
+    top: clamp(5rem, 12vh, 9rem);
+    bottom: 1rem;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+
+    > * { pointer-events: auto; }
+}
+
+.day-drawer-content {
+    display: none;
+    width: clamp(16rem, 28vw, 26rem);
+    height: 100%;
+    overflow-y: auto;
+    padding: 1rem;
+    background: var(--color-2);
+    color: var(--color-7);
+    border: 0.125rem solid black;
+    border-left: none;
+    border-radius: 0 0.5rem 0.5rem 0;
+    overflow-wrap: anywhere;
+}
+
+#day-drawer.open .day-drawer-content { display: block; }
+
+// Dreieck wie beim Profil, nur gespiegelt
+.day-drawer-toggle {
+    width: 0;
+    height: 0;
+    padding: 0;
+    background: none;
+    border-style: solid;
+    border-width: 1.25rem 0 1.25rem 1.25rem;
+    border-color: transparent transparent transparent #555;
+    cursor: pointer;
+
+    &:hover { border-left-color: black; }
+}
+
+// Liste ausblenden, solange Details offen sind
+.day-drawer-content:has(#event-discription[style*="block"]) .calendar-day-panel { display: none; }
+
+.calendar-day-panel {
+    .calendar-day-title { margin-top: 0; }
+
+    .calendar-day-list button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        padding: 0.75rem;
+        text-align: left;
+        background: var(--color-8);
+        color: var(--color-7);
+        cursor: pointer;
+    }
+}
+
+#event-discription {
+    p { margin: 0; }
+    a { color: inherit; }
+}
+
+#event-dis-close {
+    cursor: pointer;
+    img { width: 2rem; height: 2rem; }
+}
+
+#dis-name { text-align: center; font-size: 1.5rem; }
+
+#ev-dis-1, #ev-dis-2col, .dis-col, #ev-dis-1-but-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+#dis-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.5rem;
+
+    &[src=""] { display: none; }
+}
+
+.ev-dis-1 {
+    display: flex;
+    gap: 0.5rem;
+
+    > div {
+        flex: 1;
+        padding: 0.5rem;
+        text-align: center;
+        border: 0.125rem outset;
+        border-radius: 0.5rem;
+    }
+}
+
+#dis-share-btn, #dis-save-remember { cursor: pointer; }
+
+#dis-themes, #dis-hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 0.25rem 0.75rem;
+        border: 0.1rem solid var(--color-7);
+        border-radius: 2rem;
+    }
+}
+
+#dis-info-box, #dis-box {
+    padding: 0.75rem;
+    border: 0.125rem solid var(--color-7);
+    border-radius: 0.5rem;
+}
+
+.ev-dis-2-profile { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+
+#dis-description { white-space: pre-line; }

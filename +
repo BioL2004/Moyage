@@ -1,0 +1,553 @@
+/* Für alle */
+@use './ucss/profile-log.scss' as *;
+@use './ucss/Nav.scss' as *;
+@use './ucss/footer.scss' as *;
+
+@import "tailwindcss";
+
+:root {
+    --color-1: #0000ff;
+    --color-2: #ffffff;
+    --color-3: #bfcfff;
+    --color-4: #809fff;
+    --color-6: #001d75;
+    --color-7: #000000;
+    --border: solid clamp(0.1em, 0.1em, 0.1em) black;
+    --radius: clamp(.5vw, .5vw, .5vw);
+}
+
+body {
+    margin: 0;
+    background-size: cover;
+    background-image: url('/images/pic/Background.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    overflow-x: hidden;
+}
+
+main{
+    display: flex;
+    margin-top: 10vh;
+    margin: 7.5vw;
+    width: 100%;
+}
+
+#list{
+    position: sticky;
+    top: 20%;
+    width: fit-content;
+    height: fit-content;
+}
+
+.header{
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.content-dropdown{
+    display: none;
+    height: fit-content;
+}
+
+.content-dropdown div{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: outset 0.15rem;
+    width: 25vh;
+    border-bottom-left-radius: 0.5rem;
+    border-right: none;
+    border-top: none;
+    margin-left: auto;
+    margin-bottom: 1vh;
+}
+
+.content-dropdown button{
+    font-size: 1.25rem;
+    border: none;
+    background-color: white;
+    cursor: pointer;
+}
+
+.content-dropdown div button:last-child{
+    border-bottom-left-radius: 0.5rem;
+}
+
+.content-dropdown button:hover{
+    background-color: var(--color-3);
+}
+
+.header-dropdown img{
+    transform: rotate(-90deg);
+    margin-left: 0.5rem;
+    height: auto;
+    width: 1.5rem;
+}
+
+.header h1{
+    flex-grow: 1;
+    text-align: center;
+    align-self: center;
+    font-size: 1.5rem;
+    margin: 0.5rem;
+}
+
+.header button{
+    display: flex;
+    align-content: center;
+    align-items: center;
+    background-color: #ffffffff;
+    width: 30vh;
+    cursor: pointer;
+    border: 0.15rem outset;
+    border-right: none;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+}
+
+form{
+    flex-grow: 0.5;
+}
+/*-----------Profile-----------*/
+/*profile-name*/
+.content-div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border: 0.15rem outset;
+    border-radius: 1rem;
+    justify-self: unset;
+    background-color: white;
+    max-width: 75%;
+}
+
+.divider-h2{
+    font-size: 1.5rem;
+}
+
+.cont-name{
+    margin-top: 4vh;
+    font-size: 2.5rem;
+}
+
+.wrapper{
+    position: relative;
+    max-width: 100%;
+    margin: 10rem;
+    margin-top: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#profile-name{
+    display: flex;
+    justify-content: center;
+    width: 25vw;
+    height: 30vh;
+}
+
+#inp-name{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: space-between;
+}
+
+.form-group {
+    display: flex;
+    margin-left: 0.5vw;
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.form-group b{
+    align-self: center;
+    width: 7.5vw;
+}
+
+.form-group div{
+    display: flex;
+}
+
+.dis-n{
+    width: 7.5;
+    text-align: end;
+    margin-right: 1rem;
+}
+
+.form-group input {
+    flex-grow: 1;
+    height: 0.25rem;
+    padding: 1rem;
+    background: var(--color-3);
+    border: inset 0.1em;
+    border-radius: var(--radius);
+}
+
+.form-group label {
+    top: 0.25rem;
+    position: relative;
+    left: -15rem;
+    transition: .2s;
+    pointer-events: none;
+    color: black;
+    width: 5rem;
+}
+
+.form-group input:focus{
+    flex-grow: 1;
+}
+
+.form-group input:focus + label{
+    display: none;
+}
+
+/*Location*/
+.controls{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#select-region, #select-region-2{
+    display: flex;
+    text-align: right;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+
+#select-region b, #select-region-2 b{
+    width: 7rem;
+    margin-right: 1rem;
+}
+
+.selector{
+    width: 14rem;
+}
+
+#select-bundesland, #select-landkreis{
+    width: 100%;
+    background: var(--color-3);
+    border: inset .1em;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    height: 2.5rem;
+    padding-left: 1rem;
+}
+
+#map-container {
+    display: grid; /* Erzeugt einen Stapel-Kontext */
+    place-items: center; /* Zentriert alles (horizontal & vertikal) */
+    position: relative;
+    width: 100%;
+    height: 70vh; /* Festgelegte Höhe für den Container */
+    margin: 0 auto 10vh auto;
+    overflow: hidden;
+    border: 0.15rem outset;
+    border-radius: 0.5rem;
+}
+
+#svg-germany,
+#svg-detail {
+    grid-area: 1 / 1; /* Beide Elemente belegen dieselbe "Zelle" -> sie liegen übereinander */
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Sorgt dafür, dass die Proportionen der Karte erhalten bleiben */
+}
+
+#svg-germany {
+    z-index: 1;
+}
+
+#svg-detail {
+    z-index: 2;
+    display: none; /* Wird via JS auf 'block' gesetzt */
+}
+#map-container {
+    display: grid; /* Erzeugt einen Stapel-Kontext */
+    place-items: center; /* Zentriert alles (horizontal & vertikal) */
+    position: relative;
+    width: 100%;
+    height: 70vh; /* Festgelegte Höhe für den Container */
+    margin: 0 auto 10vh auto;
+    overflow: hidden;
+    border: 0.15rem outset;
+    border-radius: 0.5rem;
+}
+
+#svg-germany,
+#svg-detail {
+    grid-area: 1 / 1; /* Beide Elemente belegen dieselbe "Zelle" -> sie liegen übereinander */
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Sorgt dafür, dass die Proportionen der Karte erhalten bleiben */
+}
+
+#svg-germany {
+    z-index: 1;
+}
+
+#svg-detail {
+    z-index: 2;
+    display: none; /* Wird via JS auf 'block' gesetzt */
+}
+
+.lk-shape {
+    transition: fill 0.2s ease; /* Macht den Hover-Effekt weich wie in GSAP */
+}
+
+.lk-shape:hover {
+    fill: #3490dc !important; /* Deine Hover-Farbe */
+}
+
+#btn-back{
+    border-top-left-radius: .5rem;
+    border-top-right-radius: .5rem;
+}
+
+#avatarUpload::file-selector-button, #saveAvatarBtn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    border: 0.15rem outset;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    margin-right: 1rem;
+    background: white;
+    margin-top: 2vh;
+}
+
+/*Deco*/
+.divider-con{
+    display: flex;
+    height: 10vh;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.divider{
+    border: 0.125rem outset;
+    background-color: black;
+    flex-grow: 1;
+    margin-right: .5rem;
+    margin-left: .5rem;
+}
+
+
+/*-----------Avatar-----------*/
+/*Profil bearbeiten*/
+#div-Avatar {
+    /* Dein optimaler Bereich */
+    width: 18vw;
+    min-width: 150px; /* Damit es auf dem Handy nicht zu winzig wird */
+
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: .1rem solid black;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+
+    /* WICHTIG: Entferne alle Flex-Zentrierungen hier,
+       da sie den Cropper-Canvas verschieben können */
+    display: block;
+}
+
+/* Bereinigung des Bild-Tags (Entferne deine alten Klassen im HTML!) */
+#currentAvatar {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Sorgt dafür, dass die Auswahlbox den Kreis exakt füllt */
+#div-Avatar .cropper-view-box,
+#div-Avatar .cropper-face {
+    border-radius: 50% !important;
+}
+
+#background-archive, #avatar-archive {
+    /*display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px; /* 👉 ersetzt margin */
+    display: flex;
+    min-height: 25vh;
+    width: 100%;
+    padding: 2.5vh;
+    border-radius: 1rem;
+    border: 0.25rem;
+    border-style: outset;
+    margin-bottom: 5vh;
+}
+
+#background-archive p, #avatar-archive p{
+    align-self: center;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/*-----------Presentation-----------*/
+/*Background*/
+#backgroundUpload::file-selector-button, #saveBackgroundBtn {
+    padding: 0.5rem 1rem;
+    border: 0.15rem outset;
+    border-radius: 0.25rem;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    margin-right: 1rem;
+    background: white;
+    margin-top: 2vh;
+}
+
+#currentBackground{
+    border: 0.15rem solid black;
+}
+
+#div-Background .cropper-view-box,
+#div-Background .cropper-face {
+    border-radius: 0 !important;
+}
+
+/* Item Wrapper */
+.bg-item {
+    display: block;
+    cursor: pointer;
+}
+
+/* Bild */
+.bg-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+/* Hover Effekt */
+.bg-item:hover .bg-image {
+    transform: scale(1.03);
+    border-color: #93c5fd; /* hellblau */
+}
+
+/*Aktives Bild */
+.bg-image.active {
+    border-color: #3b82f6; /* blau */
+}
+
+/* Alternative: automatisch über input */
+.bg-item input:checked + .bg-image {
+    border-color: #3b82f6;
+}
+
+/*-----------Allgemein-----------*/
+.div-general{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 20vw;
+    margin-bottom: 2.5vh;
+}
+
+/* Switch Styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 3.6rem;
+  height: 2rem;
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 1rem;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 1.9rem; width: 1.9rem;
+  left: 0.05rem; bottom: 0.05rem;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+.font-dropdown {
+    position: relative;
+    width: 10vw;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.selected {
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+}
+
+.options {
+    display: none;
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 5;
+}
+
+.option {
+    padding: 10px;
+}
+
+.option:hover {
+    background: #eee;
+}
+
+/*-----------SaveButton-----------*/
+#saveBtn {
+    position: fixed;
+    top: 40%;
+    height: 50%;
+    z-index: 10;
+    background-color: var(--color-2);
+    padding: 2rem;
+    height: 10rem;
+    width: 10rem;
+    border: solid .125rem black;
+    border-radius: 50%;
+}
+
+
