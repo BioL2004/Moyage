@@ -36,3 +36,4 @@ Thumbs.db
 *.env
 /public/user_data/*
 !/public/user_data/defaults/
+.env.example
